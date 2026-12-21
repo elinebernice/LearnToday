@@ -789,29 +789,6 @@ struct TechnicalVocabularyView: View {
     }
 }
 
-// MARK: - Interview Practice
-
-struct InterviewView: View {
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("Interview Practice")
-                .font(.system(size: 32, weight: .semibold))
-                .foregroundStyle(LearnTodayTheme.primaryText)
-
-            Text("Practice common interview questions and improve your answers.")
-                .foregroundStyle(LearnTodayTheme.secondaryText)
-
-            Spacer()
-        }
-        .padding(24)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(LearnTodayTheme.background.ignoresSafeArea())
-        .navigationTitle("Interview Practice")
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
 #Preview {
     ContentView()
 }

@@ -1,24 +1,62 @@
-
 [
   {
     "id": "1",
-    "question": "Tell me about yourself."
+    "question": "Tell me about yourself.",
+    "tip": "Use present, past, future: what you do now, what you did before that led here, and why you want this role next. Keep it about your work, not your life story.",
+    "suggestedLength": "100–150 words"
   },
   {
     "id": "2",
-    "question": "What are your strengths as a developer?"
+    "question": "What are your strengths as a developer?",
+    "tip": "Pick two strengths and back each one with a short, real example from a project. A specific story is more convincing than a list of adjectives.",
+    "suggestedLength": "80–120 words"
   },
   {
     "id": "3",
-    "question": "Describe a challenging bug you encountered and how you solved it."
+    "question": "Describe a challenging bug you encountered and how you solved it.",
+    "tip": "Use STAR: Situation, Task, Action, Result. Spend most of your answer on the Action — how you investigated, what tools you used, and what you tried.",
+    "suggestedLength": "120–180 words"
   },
   {
     "id": "4",
-    "question": "Why are you interested in this position?"
+    "question": "Why are you interested in this position?",
+    "tip": "Connect something specific about the company or product to your own skills and goals. Avoid answers that could apply to any company.",
+    "suggestedLength": "80–120 words"
   },
   {
     "id": "5",
-    "question": "How do you handle tight deadlines?"
+    "question": "How do you handle tight deadlines?",
+    "tip": "Show a process: how you prioritize, communicate early about risks, and decide what can be cut or simplified. Give one example if you can.",
+    "suggestedLength": "80–120 words"
+  },
+  {
+    "id": "6",
+    "question": "Tell me about a time you disagreed with a teammate.",
+    "tip": "Focus on how you listened and reached a decision together. End with what you learned — the interviewer is checking that you are easy to work with.",
+    "suggestedLength": "100–150 words"
+  },
+  {
+    "id": "7",
+    "question": "How do you keep your skills up to date?",
+    "tip": "Name concrete habits: documentation you read, side projects, WWDC sessions, or tools you recently learned. Mention one thing you learned recently.",
+    "suggestedLength": "60–100 words"
+  },
+  {
+    "id": "8",
+    "question": "Explain the difference between a struct and a class in Swift.",
+    "tip": "Practice explaining technical ideas simply: value type versus reference type, then one example of when you would choose each.",
+    "suggestedLength": "80–120 words"
+  },
+  {
+    "id": "9",
+    "question": "What is a project you are proud of?",
+    "tip": "Choose one project, explain your role clearly (use \"I\", not only \"we\"), the hardest part, and the result for users or the team.",
+    "suggestedLength": "120–180 words"
+  },
+  {
+    "id": "10",
+    "question": "Do you have any questions for us?",
+    "tip": "Always say yes. Prepare two questions about the team, the codebase, or how success is measured in the role.",
+    "suggestedLength": "2–3 questions"
   }
 ]
-

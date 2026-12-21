@@ -10,9 +10,8 @@ import Foundation
 // MARK: - Interview Question Model
 
 struct InterviewQuestion: Identifiable, Decodable {
-    var id: String { title }
-
-    let title: String
-    let prompt: String
+    let id: String
+    let question: String
+    let tip: String
     let suggestedLength: String
 }
