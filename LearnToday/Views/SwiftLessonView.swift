@@ -63,30 +63,32 @@ struct SwiftLessonView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 14))
                 }
 
-                NavigationLink {
-                    QuizView(
-                        title: topic.title,
-                        questions: topic.questions
-                    )
-                } label: {
-                    HStack(spacing: 12) {
-                        Image(systemName: "checkmark.circle.fill")
+                if !topic.questions.isEmpty {
+                    NavigationLink {
+                        QuizView(
+                            title: topic.title,
+                            questions: topic.questions
+                        )
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "checkmark.circle.fill")
 
-                        Text("Take Quiz")
-                            .fontWeight(.semibold)
+                            Text("Take Quiz")
+                                .fontWeight(.semibold)
 
-                        Spacer()
+                            Spacer()
 
-                        Image(systemName: "arrow.right")
+                            Image(systemName: "arrow.right")
+                        }
+                        .font(.body)
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 17)
+                        .background(LearnTodayTheme.blue)
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
                     }
-                    .font(.body)
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 17)
-                    .background(LearnTodayTheme.blue)
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
             }
             .padding(24)
         }

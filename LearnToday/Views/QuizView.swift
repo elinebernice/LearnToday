@@ -56,7 +56,13 @@ struct QuizView: View {
                 .ignoresSafeArea()
 
             VStack(alignment: .leading, spacing: 28) {
-                if showResults {
+                if questions.isEmpty {
+                    ContentUnavailableView(
+                        "No Questions Yet",
+                        systemImage: "questionmark.circle",
+                        description: Text("This quiz doesn't have any questions yet.")
+                    )
+                } else if showResults {
                     resultsView
                 } else {
                     questionView
