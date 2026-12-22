@@ -39,7 +39,10 @@ struct TechnicalVocabularyLoader {
     ) -> TechnicalVocabularyTerm? {
         guard !terms.isEmpty else { return nil }
 
-        let dayNumber = calendar.ordinality(of: .day, in: .era, for: date) ?? 0
+        // Count whole days from a fixed date. The era-based day number gave
+        // different results within one day in CI (see sameTermAllDay).
+        let referenceDate = calendar.date(from: DateComponents(year: 2000, month: 1, day: 1)) ?? date
+        let dayNumber = calendar.dateComponents([.day], from: referenceDate, to: date).day ?? 0
         return terms[dayNumber % terms.count]
     }
 }
