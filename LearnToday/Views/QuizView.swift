@@ -11,6 +11,9 @@ struct QuizQuestion: Decodable {
     let question: String
     let answer: String
     let explanation: String
+    /// When present, the question is answered by picking a choice
+    /// instead of typing.
+    var choices: [String]? = nil
 }
 
 struct QuizView: View {
@@ -111,32 +114,36 @@ struct QuizView: View {
                     .foregroundStyle(primaryText)
                     .fixedSize(horizontal: false, vertical: true)
 
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("YOUR ANSWER")
-                        .font(.caption)
-                        .fontWeight(.bold)
-                        .tracking(1)
-                        .foregroundStyle(secondaryText)
+                if let choices = currentQuestion.choices, !choices.isEmpty {
+                    choiceList(choices)
+                } else {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("YOUR ANSWER")
+                            .font(.caption)
+                            .fontWeight(.bold)
+                            .tracking(1)
+                            .foregroundStyle(secondaryText)
 
-                    TextField(
-                        "Type your answer here...",
-                        text: $answer,
-                        axis: .vertical
+                        TextField(
+                            "Type your answer here...",
+                            text: $answer,
+                            axis: .vertical
+                        )
+                        .font(.body)
+                        .foregroundStyle(primaryText)
+                        .lineLimit(3...5)
+                        .tint(blueColor)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                        .disabled(showFeedback)
+                    }
+                    .padding(16)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(
+                        cardColor,
+                        in: RoundedRectangle(cornerRadius: 14)
                     )
-                    .font(.body)
-                    .foregroundStyle(primaryText)
-                    .lineLimit(3...5)
-                    .tint(blueColor)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
-                    .disabled(showFeedback)
                 }
-                .padding(16)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(
-                    cardColor,
-                    in: RoundedRectangle(cornerRadius: 14)
-                )
 
                 if showFeedback {
                     VStack(alignment: .leading, spacing: 14) {
@@ -210,6 +217,72 @@ struct QuizView: View {
                 .disabled(answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
         }
+    }
+
+    // MARK: - Multiple Choice
+
+    private func choiceList(_ choices: [String]) -> some View {
+        VStack(spacing: 10) {
+            ForEach(choices, id: \.self) { choice in
+                Button {
+                    answer = choice
+                } label: {
+                    HStack(spacing: 12) {
+                        Text(choice)
+                            .font(.body)
+                            .fontWeight(.medium)
+                            .multilineTextAlignment(.leading)
+
+                        Spacer()
+
+                        Image(systemName: choiceIcon(for: choice))
+                    }
+                    .foregroundStyle(choiceColor(for: choice))
+                    .padding(16)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(
+                        cardColor,
+                        in: RoundedRectangle(cornerRadius: 14)
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 14)
+                            .stroke(
+                                choiceColor(for: choice),
+                                lineWidth: isEmphasized(choice) ? 1.5 : 0
+                            )
+                    )
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .disabled(showFeedback)
+            }
+        }
+    }
+
+    private func isCorrectChoice(_ choice: String) -> Bool {
+        choice.lowercased() == currentQuestion.answer.lowercased()
+    }
+
+    private func isEmphasized(_ choice: String) -> Bool {
+        choice == answer || (showFeedback && isCorrectChoice(choice))
+    }
+
+    private func choiceColor(for choice: String) -> Color {
+        if showFeedback {
+            if isCorrectChoice(choice) { return greenColor }
+            if choice == answer { return coralColor }
+            return secondaryText
+        }
+        return choice == answer ? blueColor : primaryText
+    }
+
+    private func choiceIcon(for choice: String) -> String {
+        if showFeedback {
+            if isCorrectChoice(choice) { return "checkmark.circle.fill" }
+            if choice == answer { return "xmark.circle.fill" }
+            return "circle"
+        }
+        return choice == answer ? "largecircle.fill.circle" : "circle"
     }
 
     // MARK: - Results View

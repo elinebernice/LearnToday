@@ -1,29 +1,74 @@
-
 [
   {
     "question": "I have experience ___ developing iOS applications.",
+    "choices": ["in", "on", "at", "for"],
     "answer": "in",
     "explanation": "We use 'in' when referring to experience in a field or activity."
   },
   {
     "question": "I worked ___ a project using SwiftUI.",
+    "choices": ["in", "on", "at", "to"],
     "answer": "on",
     "explanation": "We say 'work on a project'."
   },
   {
     "question": "The developers submitted ___ updates.",
+    "choices": ["there", "their", "they're", "theirs"],
     "answer": "their",
-    "explanation": "'Their' indicates that something belongs to them."
+    "explanation": "'Their' indicates that something belongs to them. 'There' is a place and 'they're' means 'they are'."
   },
   {
     "question": "The application stores ___ data locally.",
+    "choices": ["it's", "its", "it", "its'"],
     "answer": "its",
-    "explanation": "'Its' shows possession for a thing or application."
+    "explanation": "'Its' shows possession for a thing or application. 'It's' always means 'it is' or 'it has'."
   },
   {
     "question": "I collaborated ___ other developers.",
+    "choices": ["to", "for", "with", "at"],
     "answer": "with",
     "explanation": "We say 'collaborate with someone'."
+  },
+  {
+    "question": "I ___ at a web agency for two years before moving to iOS.",
+    "choices": ["work", "have worked", "worked", "am working"],
+    "answer": "worked",
+    "explanation": "Use the simple past for a finished period of time in the past."
+  },
+  {
+    "question": "I ___ Swift since 2025.",
+    "choices": ["use", "used", "am using", "have been using"],
+    "answer": "have been using",
+    "explanation": "Use the present perfect continuous with 'since' for something that started in the past and is still happening."
+  },
+  {
+    "question": "The bug was caused ___ a race condition.",
+    "choices": ["from", "by", "of", "with"],
+    "answer": "by",
+    "explanation": "We say something is 'caused by' something else."
+  },
+  {
+    "question": "I am responsible ___ maintaining the networking layer.",
+    "choices": ["of", "to", "for", "about"],
+    "answer": "for",
+    "explanation": "We say 'responsible for' a task or area."
+  },
+  {
+    "question": "If I ___ more time, I would refactor the old view controllers.",
+    "choices": ["have", "had", "will have", "would have"],
+    "answer": "had",
+    "explanation": "In a second conditional ('If ..., I would ...'), use the past simple after 'if'."
+  },
+  {
+    "question": "This approach is ___ than the previous one.",
+    "choices": ["more faster", "fastest", "faster", "more fast"],
+    "answer": "faster",
+    "explanation": "Short adjectives add '-er' for comparisons. Do not use 'more' together with '-er'."
+  },
+  {
+    "question": "Could you give me ___ feedback on my pull request?",
+    "choices": ["a", "an", "some", "many"],
+    "answer": "some",
+    "explanation": "'Feedback' is uncountable, so we use 'some' instead of 'a' or 'many'."
   }
 ]
-
