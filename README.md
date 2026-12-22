@@ -1,5 +1,7 @@
 # LearnToday
 
+[![Tests](https://github.com/elinebernice/LearnToday/actions/workflows/tests.yml/badge.svg)](https://github.com/elinebernice/LearnToday/actions/workflows/tests.yml)
+
 A SwiftUI iOS app for practicing English and Swift, built to prepare for developer job interviews.
 
 ## Features
